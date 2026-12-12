@@ -40,6 +40,6 @@
 /Users/alumnos/eb7800u202314216/src/main/java/com/agroflow/irrigation/platform/u202314216/shared/domain/model/exceptions/DomainException.java
 /Users/alumnos/eb7800u202314216/src/main/java/com/agroflow/irrigation/platform/u202314216/shared/domain/model/valueobjects/VolumeUnit.java
 /Users/alumnos/eb7800u202314216/src/main/java/com/agroflow/irrigation/platform/u202314216/shared/domain/model/valueobjects/WaterVolume.java
-/Users/alumnos/eb7800u202314216/src/main/java/com/agroflow/irrigation/platform/u202314216/shared/infrastructure/persistence/jpa/configuration/strategy/nakeCaseWithPluralizedTablePhysicalNamingStrategy.java
+/Users/alumnos/eb7800u202314216/src/main/java/com/agroflow/irrigation/platform/u202314216/shared/infrastructure/persistence/jpa/configuration/strategy/SnakeCaseWithPluralizedTablePhysicalNamingStrategy.java
 /Users/alumnos/eb7800u202314216/src/main/java/com/agroflow/irrigation/platform/u202314216/shared/infrastructure/persistence/jpa/entities/AuditableAbstractPersistenceEntity.java
 /Users/alumnos/eb7800u202314216/src/main/java/com/agroflow/irrigation/platform/u202314216/shared/interfaces/rest/handlers/GlobalExceptionHandler.java
