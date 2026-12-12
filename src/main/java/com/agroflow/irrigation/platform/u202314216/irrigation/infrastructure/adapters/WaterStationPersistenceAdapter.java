@@ -8,9 +8,8 @@ import com.agroflow.irrigation.platform.u202314216.irrigation.infrastructure.rep
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 
 /**
@@ -26,14 +25,14 @@ public class WaterStationPersistenceAdapter implements WaterStationRepository {
 
     private final WaterStationJpaRepository jpaRepository;
     private final WaterStationPersistenceMapper mapper;
-    private final ThreadLocal> readVersions = ThreadLocal.withInitial(HashMap::new);
+    private final ThreadLocal<Long> lastReadStationId = new ThreadLocal<>();
+    private final ThreadLocal<Long> lastReadVersion = new ThreadLocal<>();
 
     @Override
     public Optional<WaterStation> findById(Long id) {
         return jpaRepository.findById(id).map(entity -> {
-            if (entity.getId() != null && entity.getVersion() != null) {
-                readVersions.get().put(entity.getId(), entity.getVersion());
-            }
+            lastReadStationId.set(entity.getId());
+            lastReadVersion.set(entity.getVersion());
             return mapper.toDomain(entity);
         });
     }
@@ -41,25 +40,19 @@ public class WaterStationPersistenceAdapter implements WaterStationRepository {
     @Override
     public List<WaterStation> findAll() {
         return jpaRepository.findAll().stream()
-                .map(entity -> {
-                    if (entity.getId() != null && entity.getVersion() != null) {
-                        readVersions.get().put(entity.getId(), entity.getVersion());
-                    }
-                    return mapper.toDomain(entity);
-                })
+                .map(mapper::toDomain)
                 .toList();
     }
 
     @Override
     public WaterStation save(WaterStation waterStation) {
-        Long originalVersion = waterStation.getId() != null
-                ? readVersions.get().get(waterStation.getId())
+        Long originalVersion = Objects.equals(lastReadStationId.get(), waterStation.getId())
+                ? lastReadVersion.get()
                 : null;
         WaterStationPersistenceEntity entity = mapper.toEntity(waterStation, originalVersion);
         WaterStationPersistenceEntity saved = jpaRepository.save(entity);
-        if (saved.getId() != null && saved.getVersion() != null) {
-            readVersions.get().put(saved.getId(), saved.getVersion());
-        }
+        lastReadStationId.set(saved.getId());
+        lastReadVersion.set(saved.getVersion());
         return mapper.toDomain(saved);
     }
 
